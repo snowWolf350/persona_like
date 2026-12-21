@@ -3,11 +3,11 @@ extends CharacterBody3D
 @export var player : CharacterBody3D
 @onready var nav_agent : NavigationAgent3D = $NavigationAgent3D
 
-const speed = 5.0
+const speed = 3.5
 const jump_velocity = 4.5
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	
 	nav_agent.target_position = player.global_position
 	

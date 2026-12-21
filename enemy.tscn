@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bhuc41piy48yr"]
+
+[ext_resource type="Script" uid="uid://c5vwt4t4uvllk" path="res://enemy.gd" id="1_7k104"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_qwvjr"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_cuoye"]
+
+[node name="enemy" type="CharacterBody3D" unique_id=15351935 node_paths=PackedStringArray("player")]
+script = ExtResource("1_7k104")
+player = NodePath("")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=896124274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_qwvjr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1165986539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("SphereMesh_cuoye")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=835128824]
+target_desired_distance = 2.0
