@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dylsrwsftd6ga" path="res://player.gd" id="1_f3sb7"]
 [ext_resource type="Script" uid="uid://1x2uk2fj2t55" path="res://LevelManager.gd" id="2_fj7yv"]
+[ext_resource type="Script" uid="uid://bpvy3d7kmsmuf" path="res://camera_3d.gd" id="3_tlwt5"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_cuoye"]
 
@@ -62,11 +63,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_cuoye")
 
 [node name="ShapeCast3D" type="ShapeCast3D" parent="Player" unique_id=1686915197]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1)
 shape = SubResource("BoxShape3D_oh3h3")
+target_position = Vector3(0, 0, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1026205743]
 transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 3.6576774, 0)
+shadow_enabled = true
 
 [node name="wall" type="StaticBody3D" parent="." unique_id=475518191]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.261, 0.5, 0)
@@ -119,7 +122,9 @@ mesh = SubResource("CylinderMesh_qwvjr")
 [node name="levelManager" type="Node" parent="." unique_id=274847584]
 script = ExtResource("2_fj7yv")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1843576435]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1843576435 node_paths=PackedStringArray("player")]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 4, 8)
+script = ExtResource("3_tlwt5")
+player = NodePath("../Player")
 
 [connection signal="body_entered" from="Area3D" to="levelManager" method="_on_player_entered"]
