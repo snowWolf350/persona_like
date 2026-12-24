@@ -1,8 +1,15 @@
 [gd_scene format=3 uid="uid://b72g8nh1xw01f"]
 
 [ext_resource type="Script" uid="uid://dylsrwsftd6ga" path="res://player.gd" id="1_f3sb7"]
-[ext_resource type="Script" uid="uid://1x2uk2fj2t55" path="res://LevelManager.gd" id="2_fj7yv"]
-[ext_resource type="Script" uid="uid://bpvy3d7kmsmuf" path="res://camera_3d.gd" id="3_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://bjwvae0up0208" path="res://player_visual.tscn" id="2_aqk2v"]
+[ext_resource type="Script" uid="uid://1x2uk2fj2t55" path="res://Scripts/LevelManager.gd" id="2_fj7yv"]
+[ext_resource type="Script" uid="uid://bpvy3d7kmsmuf" path="res://Scripts/camera_3d.gd" id="3_tlwt5"]
+
+[sub_resource type="Environment" id="Environment_aqk2v"]
+background_mode = 1
+background_color = Color(0.26282755, 0.5701784, 0.7238733, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.34790465, 0.3479047, 0.34790465, 1)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_cuoye"]
 
@@ -11,8 +18,6 @@
 [sub_resource type="NavigationMesh" id="NavigationMesh_cuoye"]
 vertices = PackedVector3Array(-9.5, 0.5, -9.5, -9.5, 0.5, 9.5, 9.5, 0.5, 9.5, 9.5, 0.5, -9.5)
 polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
-
-[sub_resource type="BoxMesh" id="BoxMesh_cuoye"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cuoye"]
 
@@ -34,6 +39,9 @@ size = Vector3(5.490967, 1, 1)
 
 [node name="World" type="Node3D" unique_id=1414838375]
 
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=664362770]
+environment = SubResource("Environment_aqk2v")
+
 [node name="floor" type="StaticBody3D" parent="." unique_id=1697747215]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="floor" unique_id=1306657359]
@@ -54,10 +62,6 @@ size = Vector3(20, 1, 20)
 [node name="Player" type="CharacterBody3D" parent="." unique_id=329004259]
 script = ExtResource("1_f3sb7")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=726871000]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-mesh = SubResource("BoxMesh_cuoye")
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1848572846]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_cuoye")
@@ -66,6 +70,8 @@ shape = SubResource("BoxShape3D_cuoye")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1)
 shape = SubResource("BoxShape3D_oh3h3")
 target_position = Vector3(0, 0, 0)
+
+[node name="PlayerVisual" parent="Player" unique_id=32450835 instance=ExtResource("2_aqk2v")]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1026205743]
 transform = Transform3D(1, 0, 0, 0, 0.25881907, 0.9659258, 0, -0.9659258, 0.25881907, 0, 3.6576774, 0)
@@ -126,5 +132,18 @@ script = ExtResource("2_fj7yv")
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 4, 8)
 script = ExtResource("3_tlwt5")
 player = NodePath("../Player")
+
+[node name="MainCanvas" type="Control" parent="." unique_id=981385495]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="ColorRect" type="ColorRect" parent="MainCanvas" unique_id=673048571]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 47.0
+offset_right = 613.0
+offset_bottom = 161.0
 
 [connection signal="body_entered" from="LevelTrigger" to="levelManager" method="_on_player_entered"]

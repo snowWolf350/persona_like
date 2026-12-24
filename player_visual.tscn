@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bjwvae0up0208"]
+
+[ext_resource type="PackedScene" uid="uid://bxh1p58bk66o5" path="res://fbx_files/player.fbx" id="1_3rtdo"]
+
+[node name="PlayerVisual" type="Node3D" unique_id=32450835]
+
+[node name="player" parent="." unique_id=205740759 instance=ExtResource("1_3rtdo")]
+
+[editable path="player"]
